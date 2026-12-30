@@ -1,5 +1,11 @@
 import PhotoSlot from "../components/PhotoSlot";
 import Icon from "../components/Icon";
+import LinkText from "../components/LinkText";
+import meBamboo from "../images/me_bamboo.jpeg";
+import meGoogle from "../images/me_google.jpeg";
+import siliconDocks from "../images/silicon_docks.jpeg";
+import trinity from "../images/trinity.jpeg";
+import trinityNight from "../images/trinity_night.jpeg";
 
 const contactLinks = [
   {
@@ -27,38 +33,31 @@ const contactLinks = [
 
 const photoSlots = [
   {
-    label: "Dublin",
+    label: "Silicon Docks",
     captionSize: "text-[9px]",
     tilt: "sm:-rotate-[2.5deg]",
     tint: "bg-swatch-sky",
-    src: "/dublin-editorial.jpg",
-    width: 928,
-    height: 1152,
+    src: siliconDocks,
     position: "object-center",
-    alt: "Illustration of the Ha’penny Bridge over the River Liffey",
+    alt: "Office buildings beside the water in Dublin’s Silicon Docks",
   },
   {
     label: "Trinity",
     captionSize: "text-[9px]",
     tilt: "sm:rotate-2",
     tint: "bg-swatch-sage",
-    src: "/trinity-editorial.jpg",
-    width: 928,
-    height: 1152,
+    src: trinity,
     position: "object-center",
-    alt: "Illustration of the Campanile in Trinity College Dublin’s Front Square",
+    alt: "Trinity College Dublin’s Front Square at sunset",
   },
   {
-    label: "Portrait",
+    label: "Me",
     captionSize: "text-[9px]",
     tilt: "sm:-rotate-1",
     tint: "bg-swatch-apricot",
-    portrait: true,
-    src: "/marcel-portrait-full.webp",
-    width: 960,
-    height: 1280,
-    position: "object-center",
-    alt: "Marcel Czubak standing beside the Google Docks sign in Dublin",
+    src: meBamboo,
+    position: "object-[75%_45%]",
+    alt: "Marcel in a bamboo grove",
   },
   {
     label: "Google Dublin",
@@ -66,27 +65,19 @@ const photoSlots = [
     tilt: "sm:rotate-2",
     tint: "bg-swatch-gold",
     column: "col-start-2 sm:col-start-auto",
-    src: "/bolands-mills.webp",
-    width: 1100,
-    height: 619,
-    position: "object-[28%_50%]",
-    alt: "Google’s Bolands Mills campus on the Dublin waterfront, beside the historic flour mill",
-    source: "https://commons.wikimedia.org/wiki/File:Bolands_Mills,_Dublin.jpg",
-    credit:
-      "Bolands Mills photo by David Kernan, CC BY 4.0. Resized and cropped for display.",
+    src: meGoogle,
+    position: "object-center",
+    alt: "Marcel standing beside the Google Docks sign in Dublin",
   },
   {
-    label: "Trinity E3",
+    label: "Campanile",
     captionSize: "text-[9px]",
-    note: "Rendering",
     tilt: "sm:-rotate-2",
     tint: "bg-swatch-rose",
     column: "col-start-4 sm:col-start-auto",
-    src: "/trinity-e3-rendering.webp",
-    width: 350,
-    height: 350,
+    src: trinityNight,
     position: "object-center",
-    alt: "Trinity’s architectural rendering of the Martin Naughton E3 Learning Foundry",
+    alt: "Trinity College Dublin’s Campanile lit up at night",
   },
 ] as const;
 
@@ -98,7 +89,7 @@ export default function IntroSection() {
     >
       <h1
         id="intro"
-        className="max-w-[23ch] text-[72px] leading-[1.01] font-semibold tracking-[-.07em]"
+        className="max-w-[23ch] text-[72px] leading-[1.05] font-semibold tracking-[-.06em]"
       >
         marcel czubak
       </h1>
@@ -138,7 +129,7 @@ export default function IntroSection() {
             ))}
           </nav>
         </div>
-        <a>Browse Projects</a>
+        <LinkText type="browseprojects" icon="arrow" />
       </div>
     </section>
   );

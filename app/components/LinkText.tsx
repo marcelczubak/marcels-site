@@ -2,7 +2,7 @@ import Icon from "./Icon";
 import type { IconName } from "./Icon";
 
 type LinkTextProps = {
-  type: "contact" | "resume";
+  type: "contact" | "resume" | "browseprojects" | "viewproject";
   icon: IconName;
   className?: string;
 };
@@ -15,7 +15,9 @@ export default function LinkText({
   const link =
     type === "contact"
       ? { href: "#contact", text: "Contact" }
-      : { href: "#resume", text: "Résumé" };
+      : type === "resume"
+      ? { href: "#resume", text: "Résumé" }
+      : { href: "#resume", text: "Browse Projects" };
 
   return (
     <a

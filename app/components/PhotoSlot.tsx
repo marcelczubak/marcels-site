@@ -1,112 +1,48 @@
-"use client"
+"use client";
 import { useState } from "react";
+import Image, { type ImageProps } from "next/image";
 import Icon from "./Icon";
 
-const photoSlots = [
-  {
-    label: "Dublin",
-    captionSize: "text-[9px]",
-    tilt: "sm:-rotate-[2.5deg]",
-    tint: "bg-swatch-sky",
-    src: "/dublin-editorial.jpg",
-    width: 928,
-    height: 1152,
-    position: "object-center",
-    alt: "Illustration of the Ha’penny Bridge over the River Liffey",
-  },
-  {
-    label: "Trinity",
-    captionSize: "text-[9px]",
-    tilt: "sm:rotate-2",
-    tint: "bg-swatch-sage",
-    src: "/trinity-editorial.jpg",
-    width: 928,
-    height: 1152,
-    position: "object-center",
-    alt: "Illustration of the Campanile in Trinity College Dublin’s Front Square",
-  },
-  {
-    label: "Portrait",
-    captionSize: "text-[9px]",
-    tilt: "sm:-rotate-1",
-    tint: "bg-swatch-apricot",
-    portrait: true,
-    src: "/marcel-portrait-full.webp",
-    width: 960,
-    height: 1280,
-    position: "object-center",
-    alt: "Marcel Czubak standing beside the Google Docks sign in Dublin",
-  },
-  {
-    label: "Google Dublin",
-    captionSize: "text-[9px]",
-    tilt: "sm:rotate-2",
-    tint: "bg-swatch-gold",
-    column: "col-start-2 sm:col-start-auto",
-    src: "/bolands-mills.webp",
-    width: 1100,
-    height: 619,
-    position: "object-[28%_50%]",
-    alt: "Google’s Bolands Mills campus on the Dublin waterfront, beside the historic flour mill",
-    source: "https://commons.wikimedia.org/wiki/File:Bolands_Mills,_Dublin.jpg",
-    credit:
-      "Bolands Mills photo by David Kernan, CC BY 4.0. Resized and cropped for display.",
-  },
-  {
-    label: "Trinity E3",
-    captionSize: "text-[9px]",
-    note: "Rendering",
-    tilt: "sm:-rotate-2",
-    tint: "bg-swatch-rose",
-    column: "col-start-4 sm:col-start-auto",
-    src: "/trinity-e3-rendering.webp",
-    width: 350,
-    height: 350,
-    position: "object-center",
-    alt: "Trinity’s architectural rendering of the Martin Naughton E3 Learning Foundry",
-  },
-] as const;
+export type PhotoSlotData = {
+  label: string;
+  captionSize: string;
+  tilt: string;
+  tint: string;
+  src: ImageProps["src"];
+  position: string;
+  alt: string;
+  column?: string;
+  note?: string;
+  source?: string;
+  credit?: string;
+};
 
 export default function PhotoSlot({
   slot,
 }: {
-  slot: (typeof photoSlots)[number];
+  slot: PhotoSlotData;
 }) {
   const [failed, setFailed] = useState(false);
-  const isPortrait = "portrait" in slot;
   return (
     <li
-      className={`col-span-2 min-w-0 sm:col-span-1 sm:mx-1.75 ${
-        isPortrait ? "mx-2" : "mx-1"
-      } ${"column" in slot ? slot.column : ""}`}
+      className={`col-span-2 min-w-0 mx-1 sm:col-span-1 sm:mx-1.75 ${slot.column ?? ""}`}
     >
       <figure className={slot.tilt}>
         <div
-          className={`relative grid place-items-center overflow-hidden rounded-lg text-[#251c16] ${
-            isPortrait ? "" : "aspect-square sm:aspect-4/5"
-          } ${slot.tint}`}
-          style={
-            isPortrait
-              ? { aspectRatio: `${slot.width} / ${slot.height}` }
-              : undefined
-          }
+          className={`relative z-0 grid aspect-square place-items-center overflow-hidden rounded-lg text-[#251c16] transition-transform duration-300 ease-out hover:z-10 hover:scale-105 sm:aspect-4/5`}
         >
           {!failed ? (
-            <img
+            <Image
               src={slot.src}
               alt={slot.alt}
-              width={slot.width}
-              height={slot.height}
-              className={
-                isPortrait
-                  ? "block h-auto w-full"
-                  : `absolute inset-0 size-full object-cover ${slot.position}`
-              }
+              fill
+              sizes="(max-width: 639px) 30vw, 18vw"
+              className={`object-cover ${slot.position}`}
               onError={() => setFailed(true)}
             />
           ) : (
             <span role="img" aria-label="Image unavailable">
-              <Icon name="photo" size={isPortrait ? 26 : 22} />
+              <Icon name="photo" size={22} />
             </span>
           )}
           {"source" in slot && (
