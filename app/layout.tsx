@@ -24,6 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`} >
       <body className="min-h-full flex flex-col">
         <SiteHeader />
+        <div className="bg-pink-600 text-center text-black font-bold min-h-12 flex items-center justify-center">This site is still in progress!!! If Nela is snooping around, hi! </div>
         {children}
         <Footer />
       </body>
