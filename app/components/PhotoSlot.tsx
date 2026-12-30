@@ -9,7 +9,6 @@ export type PhotoSlotData = {
   tilt: string;
   src: ImageProps["src"];
   position: string;
-  alt: string;
   column?: string;
   note?: string;
   source?: string;
@@ -32,8 +31,8 @@ export default function PhotoSlot({
         >
           {!failed ? (
             <Image
+              alt="photo"
               src={slot.src}
-              alt={slot.alt}
               fill
               sizes="(max-width: 639px) 30vw, 18vw"
               className={`block border-0 object-cover shadow-none ring-0 outline-none ${slot.position}`}

@@ -17,7 +17,9 @@ export default function LinkText({
       ? { href: "#contact", text: "Contact" }
       : type === "resume"
       ? { href: "#resume", text: "Résumé" }
-      : { href: "#resume", text: "Browse Projects" };
+      : type === "browseprojects"
+      ? { href: "#resume", text: "Browse Projects" }
+      : { href: "#resume", text: "View Project" };
 
   return (
     <a

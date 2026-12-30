@@ -1,6 +1,7 @@
 import SectionHeading from "../components/SectionHeading";
 import Image from "next/image";
 import googleLogo from "../images/googlelogo.webp";
+import tcdLogo from "../images/trinity-bg-removed.png";
 
 export default function ExperienceSection() {
   return (
@@ -33,8 +34,15 @@ export default function ExperienceSection() {
           <p className="font-semibold">
             Algorithms & Data Structures Demonstrator
           </p>
-          <p className="mt-0.5 text-sm leading-relaxed text-muted">
+          <p className="mt-0.5 flex items-center gap-2.5 text-sm leading-relaxed text-muted">
             Trinity College Dublin
+            <Image
+              src={tcdLogo}
+              alt=""
+              width={18}
+              height={18}
+              className="size-5.5 object-contain"
+            />
           </p>
           <p className="text-sm leading-relaxed text-muted">Info abt demoing</p>
         </li>

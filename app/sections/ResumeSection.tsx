@@ -1,15 +1,10 @@
 import SectionHeading from "../components/SectionHeading";
-import Icon from "../components/Icon";
 
 export default function ResumeSection() {
   return (
     <section aria-labelledby="resume-title">
       <SectionHeading text="Resumé" id="resume-title" icon="file" />
-      <div className="mt-2 flex flex-wrap gap-x-5">
-        <button>
-          View résumé <Icon name="file" size={15} />
-        </button>
-      </div>
+      <div className="underline-offset-4 mt-5 hover:underline text-accent hover:cursor-pointer">View résumé</div>
     </section>
   );
 }
