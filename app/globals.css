@@ -1,26 +1,112 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap");
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-paper: #f8f6f1;
+  --color-hover: #f1e7e0;
+  --color-ink: #151515;
+  --color-muted: #55504d;
+  --color-line: #cfc3bc;
+  --color-accent: #0055a6;
+  --color-panel-mist: #d5e2f4;
+  --color-swatch-sky: #a8c3e6;
+  --color-swatch-sage: #b0c587;
+  --color-swatch-apricot: #f58959;
+  --color-swatch-gold: #f5d67f;
+  --color-swatch-rose: #ecc6d5;
+  --color-icon-burgundy: #881337;
+  --color-icon-burgundy-light: #e8799a;
+  --color-icon-cobalt: #1e40af;
+  --color-icon-cobalt-light: #60a5fa;
+  --color-icon-amethyst: #6b21a8;
+  --color-icon-amethyst-light: #c084fc;
+  --color-icon-copper: #9a3412;
+  --color-icon-copper-light: #f4a261;
+  --color-icon-emerald: #065f46;
+  --color-icon-emerald-light: #34d399;
+  --color-icon-ruby: #b91c1c;
+  --color-icon-ruby-light: #f87171;
+  --color-icon-electric-blue: #075985;
+  --color-icon-electric-blue-light: #67e8f9;
+  --color-tag-fill: #e2dfdb;
+  --color-tag-tech: var(--color-muted);
+  --color-tag-outline: var(--color-line);
+  --color-panel-tag-fill: #929198;
+  --color-panel-tag-outline: #646b78;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    color-scheme: light;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --color-paper: #15171e;
+    --color-hover: #242833;
+    --color-ink: #f3f1ec;
+    --color-muted: #b9beca;
+    --color-line: #535d73;
+    --color-accent: #82c4ff;
+    --color-panel-mist: #242d46;
+    --color-tag-fill: #41434a;
+    --color-tag-tech: #e1e7f6;
+    --color-tag-outline: #8794b2;
+    --color-panel-tag-fill: #696a72;
+    --color-panel-tag-outline: #8794b2;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  @media (pointer: fine) {
+    html {
+      cursor: url("/cursor-point.svg") 2 2, default;
+    }
+  }
+
+  :where(a[href], button, summary) {
+    cursor: pointer;
+  }
+
+  :where(
+      input[type="search"],
+      input[type="text"],
+      textarea,
+      [contenteditable="true"]
+    ) {
+    cursor: text;
+  }
+
+  :where(
+      a,
+      button,
+      input,
+      select,
+      textarea,
+      summary,
+      [role="button"],
+      [role="tab"]
+    ):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
