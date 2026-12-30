@@ -1,4 +1,6 @@
 import SectionHeading from "../components/SectionHeading";
+import Image from "next/image";
+import googleLogo from "../images/googlelogo.webp";
 
 export default function ExperienceSection() {
   return (
@@ -14,9 +16,18 @@ export default function ExperienceSection() {
       />
       <ul className="mt-4 grid gap-4">
         <li>
-          <p className="font-semibold">Incoming Software Engineering Intern</p>
-          <p className="mt-0.5 text-sm leading-relaxed text-muted">Google</p>
-          <p className="text-sm leading-relaxed text-muted">Info abt Google</p>
+          <p className="font-semibold">Site Reliability Engineering Intern</p>
+          <p className="mt-0.5 flex items-center gap-2.5 text-sm leading-relaxed text-muted">
+            Google Dublin
+            <Image
+              src={googleLogo}
+              alt=""
+              width={16}
+              height={16}
+              className="size-4 object-contain"
+            />
+          </p>
+          <p className="text-sm leading-relaxed text-muted">Incoming Intern, June 2027</p>
         </li>
         <li>
           <p className="font-semibold">

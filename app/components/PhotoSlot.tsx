@@ -7,7 +7,6 @@ export type PhotoSlotData = {
   label: string;
   captionSize: string;
   tilt: string;
-  tint: string;
   src: ImageProps["src"];
   position: string;
   alt: string;
@@ -29,7 +28,7 @@ export default function PhotoSlot({
     >
       <figure className={slot.tilt}>
         <div
-          className={`relative z-0 grid aspect-square place-items-center overflow-hidden rounded-lg text-[#251c16] transition-transform duration-300 ease-out hover:z-10 hover:scale-105 sm:aspect-4/5`}
+          className='relative z-0 grid aspect-square place-items-center overflow-hidden rounded-lg border-0 text-[#251c16] shadow-none ring-0 outline-none transition-transform duration-300 ease-out hover:z-10 hover:scale-105 sm:aspect-4/5'
         >
           {!failed ? (
             <Image
@@ -37,7 +36,7 @@ export default function PhotoSlot({
               alt={slot.alt}
               fill
               sizes="(max-width: 639px) 30vw, 18vw"
-              className={`object-cover ${slot.position}`}
+              className={`block border-0 object-cover shadow-none ring-0 outline-none ${slot.position}`}
               onError={() => setFailed(true)}
             />
           ) : (
