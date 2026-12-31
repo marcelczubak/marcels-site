@@ -13,8 +13,8 @@ export default function Home() {
       <IntroSection />
 
       <div className="grid gap-x-14 gap-y-10 pb-16 sm:grid-cols-2 sm:gap-y-14 sm:pb-24 lg:gap-x-20">
-        <EducationSection />
         <ExperienceSection />
+        <EducationSection />
       </div>
 
       <ProjectsSection />

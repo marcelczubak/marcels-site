@@ -9,14 +9,14 @@ export default function ExperienceSection() {
       <ul className="mt-4 grid gap-4">
         {experiences.map((experience) => (
             <li key={`${experience.title}-${experience.company}`}>
-            <p className="font-semibold">{experience.title}</p>
-            <p className="mt-0.5 flex items-center gap-2.5 text-sm font-medium leading-relaxed text-muted">
+            <p className="font-semibold mb-0.5">{experience.title}</p>
+            <p className="flex items-center gap-2.5 text-sm font-medium leading-relaxed text-muted">
+              {experience.company}
               {experience.logo && (
                 <Image src={experience.logo} alt="" width={22} height={22} className={`${experience.logoClassName} shrink-0 object-contain`} />
               )}
-              {experience.company}
             </p>
-            <p className="text-sm leading-relaxed text-muted">{experience.desc}</p>
+            <p className="mt-0.5 text-sm leading-relaxed text-muted">{experience.desc}</p>
           </li>
         ))}
       </ul>
