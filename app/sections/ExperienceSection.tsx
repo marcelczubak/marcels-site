@@ -44,13 +44,13 @@ export default function ExperienceSection() {
               className="size-5.5 object-contain"
             />
           </p>
-          <p className="text-sm leading-relaxed text-muted">Info abt demoing</p>
+          <p className="text-sm leading-relaxed text-muted">Undergrad demonstrator for the CSU22011 module!</p>
         </li>
         <li>
           <p className="font-semibold">Mathematics Tutor and Founder</p>
-          <p className="mt-0.5 text-sm leading-relaxed text-muted">Maths Org</p>
+          <p className="mt-0.5 text-sm leading-relaxed text-muted">Independent tutoring business</p>
           <p className="text-sm leading-relaxed text-muted">
-            Info abt tutoring
+            Prepared 50+ students for their state examinations!
           </p>
         </li>
       </ul>

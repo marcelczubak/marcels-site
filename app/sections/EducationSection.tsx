@@ -12,10 +12,13 @@ export default function EducationSection() {
         Trinity College Dublin
       </h3>
       <p className="mt-0.5 text-sm leading-relaxed text-muted">
-        Honours Bachelor Degree in Computer Science · 2024-2028
+        Honours Bachelor Degree in Computer Science
       </p>
       <p className="mt-0.5 text-sm leading-relaxed text-muted">
         First Class Honours
+      </p>
+      <p className="mt-0.5 text-sm leading-relaxed text-muted">
+        2024-2028
       </p>
       <h3 className="mt-4 text-lg font-semibold tracking-[-.02em]">
         Leaving Certificate

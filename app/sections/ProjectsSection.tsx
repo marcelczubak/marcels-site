@@ -1,6 +1,7 @@
 import SectionHeading from "../components/SectionHeading";
 import FeaturedProject from "../components/FeaturedProject";
 import Project from "../components/Project";
+import { projects } from "../data/projects";
 
 export default function ProjectsSection() {
   return (
@@ -11,26 +12,7 @@ export default function ProjectsSection() {
       <ul className="grid gap-x-14 gap-y-7 sm:grid-cols-2 sm:gap-y-12 lg:gap-x-20">
 
         <FeaturedProject />
-        <Project
-          title="EventHub"
-          desc="A university events platform for Trinity students."
-          labels={["Full-stack web", "Spring Boot", "PostgreSQL"]}
-        />
-        <Project
-          title="EventHub"
-          desc="A university events platform for Trinity students."
-          labels={["Full-stack web", "Spring Boot", "PostgreSQL"]}
-        />
-        <Project
-          title="EventHub"
-          desc="A university events platform for Trinity students."
-          labels={["Full-stack web", "Spring Boot", "PostgreSQL"]}
-        />
-        <Project
-          title="EventHub"
-          desc="A university events platform for Trinity students."
-          labels={["Full-stack web", "Spring Boot", "PostgreSQL"]}
-        />
+        {projects.map((project) => (<Project key={project.title} title={project.title} desc={project.desc} labels={project.labels} />))}
 
       </ul>
     </section>

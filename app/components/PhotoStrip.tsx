@@ -47,10 +47,7 @@ const photoSlots = [
 
 export default function PhotoStrip() {
   return (
-    <ul
-      aria-label="Portfolio photos"
-      className="mt-8 grid grid-cols-6 items-start gap-3 sm:mt-11 sm:grid-cols-[1fr_1fr_1.07fr_1fr_1fr] sm:gap-4 sm:px-1"
-    >
+    <ul aria-label="Portfolio photos" className="mt-8 grid grid-cols-6 items-start gap-3 sm:mt-11 sm:grid-cols-[1fr_1fr_1.07fr_1fr_1fr] sm:gap-4 sm:px-1">
       {photoSlots.map((slot) => (
         <PhotoSlot key={slot.label} slot={slot} />
       ))}
