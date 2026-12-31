@@ -10,10 +10,8 @@ export default function ProjectsSection() {
         <SectionHeading text="Selected Work" id="projects-title" icon="layers" />
       </div>
       <ul className="grid gap-x-14 gap-y-7 sm:grid-cols-2 sm:gap-y-12 lg:gap-x-20">
-
         <FeaturedProject />
         {projects.map((project) => (<Project key={project.title} title={project.title} desc={project.desc} labels={project.labels} />))}
-
       </ul>
     </section>
   );
